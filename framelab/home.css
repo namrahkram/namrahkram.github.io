@@ -1,0 +1,105 @@
+/* FrameLab home page: dark teal panel with the app icon's grid, cyan accents,
+   Barlow Condensed display type, Inter body. Support and Privacy keep style.css. */
+:root {
+  --panel: #0f2c36;
+  --deep: #0a1f27;
+  --grid: rgba(64, 160, 178, 0.16);
+  --cyan: #1fbfd3;
+  --text: #ffffff;
+  --soft: #b9d6dd;
+  --display: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --body: "Inter", -apple-system, system-ui, "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { background: var(--deep); }
+body {
+  margin: 0; color: var(--text); font-family: var(--body); line-height: 1.55;
+  background-color: var(--deep);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 32px 32px;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--cyan); }
+em { font-style: normal; color: var(--cyan); }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+/* Hero */
+.hero {
+  background: linear-gradient(180deg, rgba(15,44,54,.92), rgba(15,44,54,.55));
+  border-bottom: 1px solid rgba(31,191,211,.25);
+  padding: 56px 0 0;
+  overflow: hidden;
+}
+.hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: end; }
+.hero-copy { padding-bottom: 64px; }
+.brand { display: flex; align-items: center; gap: 16px; }
+.brand img { width: 72px; height: 72px; border-radius: 18px; box-shadow: 0 0 0 1px rgba(255,255,255,.15); }
+.brand span { font-family: var(--display); font-weight: 800; font-size: 56px; line-height: 1; letter-spacing: .005em; }
+h1, h2 { font-family: var(--display); font-weight: 800; text-transform: uppercase; line-height: .95; margin: 0; }
+h1 { font-size: clamp(44px, 6.4vw, 76px); margin-top: 28px; }
+h1 em { display: block; }
+.lede { font-size: 19px; color: var(--soft); max-width: 34em; margin: 20px 0 28px; }
+.hero-shot { align-self: end; }
+.hero-shot img { width: 100%; max-width: 330px; margin: 0 auto; border-radius: 28px 28px 0 0; }
+
+/* Apple's official App Store badge, unmodified */
+.badge { display: inline-block; border-radius: 10px; }
+.badge img { height: 60px; width: auto; }
+.badge:focus-visible { outline: 3px solid var(--cyan); outline-offset: 4px; }
+.price { color: var(--soft); font-size: 15px; margin: 16px 0 0; }
+.price b { color: #fff; }
+
+/* Features */
+main { padding: 32px 0 0; }
+.feature {
+  display: grid; grid-template-columns: .8fr 1.2fr; gap: 64px; align-items: center;
+  padding-top: 40px; padding-bottom: 40px;
+}
+.feature.flip .shot { order: 2; }
+.shot img { width: 100%; max-width: 270px; margin: 0 auto; border-radius: 28px; box-shadow: 0 20px 50px rgba(0,0,0,.45); }
+.shot.watch img { max-width: 280px; border-radius: 48px; }
+.kicker { color: var(--cyan); font-weight: 700; text-transform: uppercase; letter-spacing: .12em; font-size: 13px; margin: 0 0 10px; }
+.feature h2 { font-size: clamp(40px, 5vw, 60px); }
+.feature h2 em { display: block; }
+.feature .copy p:last-child { font-size: 18px; color: var(--soft); max-width: 30em; margin: 18px 0 0; }
+
+/* Closing call to action */
+.cta {
+  margin-top: 40px; padding: 72px 0;
+  background: rgba(15,44,54,.9);
+  border-top: 1px solid rgba(31,191,211,.25);
+  border-bottom: 1px solid rgba(31,191,211,.25);
+  text-align: center;
+}
+.cta h2 { font-size: clamp(34px, 4.6vw, 54px); max-width: 16em; margin: 0 auto 32px; }
+.cta h2 em { display: block; }
+
+/* Footer */
+.foot { padding-top: 36px; padding-bottom: 48px; text-align: center; color: var(--soft); font-size: 15px; }
+.foot nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 28px; margin-bottom: 14px; }
+.foot nav a { font-weight: 600; text-decoration: none; }
+.foot nav a:hover { text-decoration: underline; }
+.foot p { margin: 6px 0; }
+.foot b { color: #fff; }
+.fine { font-size: 12px; opacity: .7; margin-top: 18px !important; }
+
+/* Phones */
+@media (max-width: 760px) {
+  .hero { padding-top: 36px; }
+  .hero-grid { grid-template-columns: 1fr; gap: 8px; }
+  .hero-copy { padding-bottom: 32px; }
+  .brand img { width: 56px; height: 56px; border-radius: 14px; }
+  .brand span { font-size: 44px; }
+  .lede { font-size: 17px; }
+  .hero-shot img { max-width: 300px; }
+  .feature { grid-template-columns: 1fr; gap: 28px; padding-top: 40px; padding-bottom: 40px; text-align: center; }
+  .feature.flip .shot { order: 0; }
+  .feature .copy { order: -1; }
+  .feature .copy p:last-child { margin-left: auto; margin-right: auto; font-size: 17px; }
+  .shot img { max-width: 260px; }
+  .shot.watch img { max-width: 240px; }
+  .cta { padding: 56px 0; }
+}
