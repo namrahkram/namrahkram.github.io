@@ -64,7 +64,10 @@ main { padding: 32px 0 0; }
 .kicker { color: var(--cyan); font-weight: 700; text-transform: uppercase; letter-spacing: .12em; font-size: 13px; margin: 0 0 10px; }
 .feature h2 { font-size: clamp(40px, 5vw, 60px); }
 .feature h2 em { display: block; }
-.feature .copy > p:not(.kicker) { font-size: 18px; color: var(--soft); max-width: 30em; margin: 18px 0 0; }
+.feature .copy > p:not(.kicker):not(.credit) { font-size: 18px; color: var(--soft); max-width: 30em; margin: 18px 0 0; }
+
+.credit { font-size: 13px; color: var(--soft); opacity: .8; margin: 14px 0 0; }
+.credit a { font-weight: 600; }
 
 /* Worked frame beside All Picked Up */
 .worked {
@@ -118,7 +121,7 @@ main { padding: 32px 0 0; }
   .feature { grid-template-columns: 1fr; gap: 28px; padding-top: 40px; padding-bottom: 40px; text-align: center; }
   .feature.flip .shot { order: 0; }
   .feature .copy { order: -1; }
-  .feature .copy > p:not(.kicker) { margin-left: auto; margin-right: auto; font-size: 17px; }
+  .feature .copy > p:not(.kicker):not(.credit) { margin-left: auto; margin-right: auto; font-size: 17px; }
   .worked { margin-left: auto; margin-right: auto; text-align: left; }
   .shot img { max-width: 260px; }
   .shot.watch img { max-width: 240px; }
