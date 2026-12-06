@@ -64,7 +64,27 @@ main { padding: 32px 0 0; }
 .kicker { color: var(--cyan); font-weight: 700; text-transform: uppercase; letter-spacing: .12em; font-size: 13px; margin: 0 0 10px; }
 .feature h2 { font-size: clamp(40px, 5vw, 60px); }
 .feature h2 em { display: block; }
-.feature .copy p:last-child { font-size: 18px; color: var(--soft); max-width: 30em; margin: 18px 0 0; }
+.feature .copy > p:not(.kicker) { font-size: 18px; color: var(--soft); max-width: 30em; margin: 18px 0 0; }
+
+/* Worked frame beside All Picked Up */
+.worked {
+  margin: 26px 0 0; max-width: 25em; padding: 18px 20px;
+  background: rgba(10,31,39,.85); border: 1px solid rgba(31,191,211,.3); border-radius: 16px;
+}
+.wf-grid { display: grid; grid-template-columns: auto 84px 84px; gap: 8px 10px; align-items: center; }
+.wf-head { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--soft); text-align: center; }
+.wf-label { font-size: 14px; font-weight: 600; color: var(--soft); padding-right: 6px; }
+.wf-frame {
+  display: grid; grid-template-columns: 1fr 1fr; background: #fff; color: #0a1f27;
+  border-radius: 6px; overflow: hidden; font-family: var(--display); font-weight: 800; text-align: center;
+}
+.wf-frame span { font-size: 18px; line-height: 26px; }
+.wf-frame span + span { border-left: 1px solid #9fb6bc; border-bottom: 1px solid #9fb6bc; }
+.wf-frame b { grid-column: 1 / -1; font-size: 24px; line-height: 32px; }
+.wf-frame .miss { color: #d23c3c; }
+.wf-frame .spare { color: #0e8a9b; }
+.worked figcaption { margin-top: 14px; font-size: 15px; line-height: 1.5; color: var(--soft); }
+.worked figcaption b { color: #fff; }
 
 /* Closing call to action */
 .cta {
@@ -98,7 +118,8 @@ main { padding: 32px 0 0; }
   .feature { grid-template-columns: 1fr; gap: 28px; padding-top: 40px; padding-bottom: 40px; text-align: center; }
   .feature.flip .shot { order: 0; }
   .feature .copy { order: -1; }
-  .feature .copy p:last-child { margin-left: auto; margin-right: auto; font-size: 17px; }
+  .feature .copy > p:not(.kicker) { margin-left: auto; margin-right: auto; font-size: 17px; }
+  .worked { margin-left: auto; margin-right: auto; text-align: left; }
   .shot img { max-width: 260px; }
   .shot.watch img { max-width: 240px; }
   .cta { padding: 56px 0; }
