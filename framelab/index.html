@@ -119,5 +119,17 @@
   <p class="fine">Made by a league bowler. Apple Watch, iPhone and iCloud are trademarks of Apple&nbsp;Inc.</p>
 </footer>
 
+<script>
+  // App Store download tracking: ?ct=facebook-ad on this page's address tags
+  // the App Store buttons with that campaign; no tag counts as "website".
+  (function () {
+    var ct = new URLSearchParams(location.search).get("ct") || "";
+    if (!/^[a-z0-9-]{1,40}$/.test(ct)) ct = "website";
+    var url = "https://apps.apple.com/app/apple-store/id6827629598?pt=129690540&ct=" + ct + "&mt=8";
+    document.querySelectorAll('a[href^="https://apps.apple.com/app/id6827629598"]').forEach(function (a) {
+      a.href = url;
+    });
+  })();
+</script>
 </body>
 </html>
