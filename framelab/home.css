@@ -107,6 +107,15 @@ main { padding: 32px 0 0; }
 .foot nav a:hover { text-decoration: underline; }
 .foot p { margin: 6px 0; }
 .foot b { color: #fff; }
+.social { display: flex; justify-content: center; gap: 14px; margin: 18px 0 8px; }
+.social a {
+  display: inline-flex; align-items: center; gap: 10px; padding: 9px 16px 9px 10px;
+  border: 1px solid rgba(31,191,211,.3); border-radius: 999px; background: rgba(15,44,54,.7);
+  color: #fff; font-weight: 600; text-decoration: none; transition: border-color .15s, background .15s;
+}
+.social a:hover { border-color: var(--cyan); background: rgba(15,44,54,1); }
+.social a:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+.social svg { width: 28px; height: 28px; display: block; }
 .fine { font-size: 12px; opacity: .7; margin-top: 18px !important; }
 
 /* Phones */
