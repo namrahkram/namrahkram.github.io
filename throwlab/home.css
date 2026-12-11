@@ -1,0 +1,99 @@
+/* ThrowLab home page: the app icon's navy gradient and skeleton colors, Barlow Condensed display type,
+   Inter body (the same type as FrameLab's page). Support and Privacy use style.css. */
+:root {
+  --navy: #2b4580;
+  --navy-mid: #1f3163;
+  --navy-deep: #141e3d;
+  --cyan: #56dff5;
+  --orange: #fb9b3a;
+  --pink: #f68bc0;
+  --green: #64d984;
+  --yellow: #e9c53f;
+  --text: #ffffff;
+  --soft: #c3cde6;
+  --display: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --body: "Inter", -apple-system, system-ui, "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { background: var(--navy-deep); }
+body {
+  margin: 0; color: var(--text); font-family: var(--body); line-height: 1.55;
+  background: linear-gradient(180deg, var(--navy) 0, var(--navy-mid) 640px, var(--navy-deep) 1400px) var(--navy-deep);
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--cyan); }
+em { font-style: normal; color: var(--cyan); }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+/* Hero */
+.hero { padding: 56px 0 40px; overflow: hidden; }
+.hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; }
+.brand { display: flex; align-items: center; gap: 16px; }
+.brand img { width: 72px; height: 72px; border-radius: 18px; box-shadow: 0 0 0 1px rgba(255,255,255,.15); }
+.brand span { font-family: var(--display); font-weight: 800; font-size: 56px; line-height: 1; }
+h1, h2 { font-family: var(--display); font-weight: 800; text-transform: uppercase; line-height: .95; margin: 0; }
+h1 { font-size: clamp(44px, 6.4vw, 76px); margin-top: 28px; }
+h1 em { display: block; color: var(--orange); }
+.lede { font-size: 19px; color: var(--soft); max-width: 34em; margin: 20px 0 24px; }
+.status {
+  display: inline-flex; align-items: center; gap: 10px; margin: 0; padding: 10px 16px;
+  border: 1px solid rgba(86,223,245,.35); border-radius: 999px; background: rgba(20,30,61,.6);
+  font-weight: 600; font-size: 15px;
+}
+.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px rgba(100,217,132,.2); }
+
+/* The hero picture: a stick-figure throw with a coach's call, drawn like the app */
+.hero-art { display: flex; justify-content: center; }
+.screen {
+  position: relative; width: 100%; max-width: 360px; padding: 28px 22px 22px;
+  background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.02));
+  border: 1px solid rgba(255,255,255,.14); border-radius: 32px;
+  box-shadow: 0 24px 60px rgba(0,0,0,.4);
+}
+.figure { width: 100%; height: auto; display: block; }
+.bubble {
+  margin-top: 6px; padding: 14px 16px; border-radius: 18px;
+  background: rgba(20,30,61,.92); border: 1px solid rgba(251,155,58,.45);
+}
+.bubble p { margin: 0; font-size: 15px; line-height: 1.45; }
+.bubble-head { font-weight: 700; margin-bottom: 6px !important; color: var(--soft); }
+.grade { color: var(--orange); margin-right: 6px; }
+
+/* Features */
+main { padding: 8px 0 0; }
+.features { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.features article {
+  padding: 28px 26px; border-radius: 22px;
+  background: rgba(20,30,61,.55); border: 1px solid rgba(255,255,255,.1);
+}
+.features article:last-child { grid-column: 1 / -1; }
+.kicker { font-weight: 700; text-transform: uppercase; letter-spacing: .12em; font-size: 13px; margin: 0 0 10px; }
+.features h2 { font-size: clamp(34px, 4vw, 46px); }
+.features h2 em { display: block; }
+.features article > p:last-child { font-size: 17px; color: var(--soft); margin: 14px 0 0; }
+
+/* Closing note */
+.cta { margin-top: 48px; padding: 64px 0; background: rgba(20,30,61,.7); border-top: 1px solid rgba(86,223,245,.2); border-bottom: 1px solid rgba(86,223,245,.2); text-align: center; }
+.cta h2 { font-size: clamp(34px, 4.6vw, 54px); }
+.cta p { font-size: 18px; color: var(--soft); max-width: 36em; margin: 18px auto 0; }
+
+/* Footer */
+.foot { padding-top: 36px; padding-bottom: 48px; text-align: center; color: var(--soft); font-size: 15px; }
+.foot nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 28px; margin-bottom: 14px; }
+.foot nav a { font-weight: 600; text-decoration: none; }
+.foot nav a:hover { text-decoration: underline; }
+.fine { font-size: 12px; opacity: .7; margin-top: 18px; }
+
+/* Phones */
+@media (max-width: 760px) {
+  .hero { padding-top: 36px; }
+  .hero-grid { grid-template-columns: 1fr; gap: 32px; }
+  .brand img { width: 56px; height: 56px; border-radius: 14px; }
+  .brand span { font-size: 44px; }
+  .lede { font-size: 17px; }
+  .screen { max-width: 320px; }
+  .features { grid-template-columns: 1fr; }
+  .features article:last-child { grid-column: auto; }
+  .cta { padding: 52px 0; }
+}
