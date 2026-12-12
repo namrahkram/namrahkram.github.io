@@ -31,3 +31,7 @@ details p { color: var(--muted); }
   flex: 1 1 160px; text-align: center; padding: 14px 16px; border-radius: 14px;
   border: 1px solid var(--blue); text-decoration: none; font-weight: 600;
 }
+.bug { margin-top: 20px; padding: 4px 18px 12px; border-radius: 16px; border: 1px solid var(--border); background: var(--bg); }
+.bug h2 { margin-top: 16px; }
+.bug .app-links { margin-top: 12px; }
+.bug .app-links a { flex: 0 1 220px; background: var(--blue); color: #fff; }
