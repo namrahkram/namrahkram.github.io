@@ -19,44 +19,111 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="home.css?v=4">
 </head>
 <body>
 
-<header class="hero">
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <div class="brand">
-        <img src="img/icon.png" width="72" height="72" alt="">
-        <span>FrameLab</span>
-      </div>
-      <h1>Know why you scored <em>what you scored.</em></h1>
-      <p class="lede">Bowling scores and stats for iPhone and Apple&nbsp;Watch. Score every frame, track every ball in your bag, and see which leaves are costing you&nbsp;pins.</p>
-      <a class="badge" href="https://apps.apple.com/app/id6827629598"><img src="img/app-store-badge.svg" width="180" height="60" alt="Download on the App Store"></a>
-      <p class="price"><b>Free for 7 days,</b> then $9.99 once. No subscription, no ads, no sign-up.</p>
-    </div>
-    <div class="hero-shot">
-      <img src="img/01-scoring.jpg" width="463" height="1000" alt="Scoring a frame on FrameLab's pin deck">
-    </div>
+
+<!--
+  The app screens on this page are real Simulator screenshots and recordings
+  of FrameLab with a made-up sample backup (Maple Lanes, Riverside Bowl,
+  Tuesday Night Trios). Never put a real bowler's games here.
+-->
+
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="mark" href="#top"><img src="img/icon.png" width="28" height="28" alt="">FrameLab</a>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#whats-new">What's New</a>
+      <a href="support/">Support</a>
+      <a class="get" href="https://apps.apple.com/app/id6827629598">Download</a>
+    </nav>
   </div>
 </header>
 
-<main>
+<section class="hero" id="top">
+  <div class="wrap">
+    <a class="news reveal" href="#whats-new"><b>New</b><span>1.0.2: lefty boards, ball photos on share cards</span></a>
+    <div class="brand reveal">
+      <img src="img/icon.png" width="72" height="72" alt="">
+      <span>FrameLab</span>
+    </div>
+    <h1 class="reveal d1">Know why you scored <em>what you scored.</em></h1>
+    <p class="lede reveal d2">Bowling scores and stats for iPhone and Apple&nbsp;Watch. Score every frame, track every ball in your bag, and see which leaves are costing you&nbsp;pins.</p>
+    <div class="reveal d3">
+      <a class="badge" href="https://apps.apple.com/app/id6827629598"><img src="img/app-store-badge.svg" width="180" height="60" alt="Download on the App Store"></a>
+      <p class="price"><b>Free for 7 days,</b> then $9.99 once. No subscription, no ads, no sign-up.</p>
+    </div>
+  </div>
+
+  <div class="hero-stage wrap" id="heroStage">
+    <div class="device iphone side"><div class="bezel"><div class="screen">
+      <img src="img/app/arsenal.jpg" alt="FrameLab's Arsenal tab with four bowling balls and their averages" width="600" height="1304">
+    </div></div></div>
+    <div class="device iphone center"><div class="bezel"><div class="screen">
+      <video src="img/app/home.mp4" poster="img/app/home.jpg" muted loop playsinline preload="auto" aria-label="FrameLab's Home screen: the last session and insight cards"></video>
+    </div></div></div>
+    <div class="device watch swap"><div class="bezel"><div class="screen">
+      <img src="img/app/watch-strike.jpg" alt="FrameLab on Apple Watch scoring a strike" width="422" height="514">
+      <img src="img/app/watch-spare.jpg" alt="" width="422" height="514">
+    </div></div></div>
+  </div>
+</section>
+
+<main id="features">
+
+  <!-- Pin deck -->
   <section class="feature wrap">
-    <div class="shot"><img src="img/07-leaves.jpg" width="463" height="1000" loading="lazy" alt="Leave Breakdown in FrameLab"></div>
-    <div class="copy">
-      <p class="kicker">Leave breakdown</p>
-      <h2>Know what to <em>practice.</em></h2>
-      <p>Every leave you face, how often you convert it, and which ball you threw. Stop guessing which spares are costing you&nbsp;pins.</p>
+    <div class="art reveal">
+      <div class="device iphone"><div class="bezel"><div class="screen">
+        <video src="img/app/scoring.mp4" poster="img/app/scoring.jpg" muted loop playsinline preload="none" aria-label="Scoring a frame in FrameLab: tapping the pins, saving, then a spare and a strike"></video>
+      </div></div></div>
+    </div>
+    <div class="copy reveal d1">
+      <p class="kicker">Pin deck scoring</p>
+      <h2>Every frame. <em>Every pin.</em></h2>
+      <p>Tap the pins you knock down. FrameLab marks the strikes and spares, adds the bonuses and shows your max score as you&nbsp;go.</p>
+      <ul class="ticks">
+        <li><b>Strike ball and spare ball</b>, remembered for every&nbsp;frame</li>
+        <li><b>Alignment</b>: your starting board and target, frame by&nbsp;frame</li>
+        <li><b>Pick up where you left off</b> if you close the app&nbsp;mid-game</li>
+      </ul>
     </div>
   </section>
 
-  <section class="feature wrap flip">
-    <div class="shot"><img src="img/06-all-picked-up.jpg" width="463" height="1000" loading="lazy" alt="Session statistics with All Picked Up"></div>
-    <div class="copy">
-      <p class="kicker">All picked up</p>
+  <!-- Apple Watch -->
+  <section class="feature flip wrap">
+    <div class="art reveal">
+      <div class="device watch swap"><div class="bezel"><div class="screen">
+        <img src="img/app/watch-strike.jpg" alt="FrameLab on Apple Watch: a strike in the first frame" loading="lazy" width="422" height="514">
+        <img src="img/app/watch-spare.jpg" alt="" loading="lazy" width="422" height="514">
+      </div></div></div>
+    </div>
+    <div class="copy reveal d1">
+      <p class="kicker">Apple Watch</p>
+      <h2>Score from <em>your wrist.</em></h2>
+      <p>Start a game on your iPhone, then tap the pins on your watch and leave your phone in your&nbsp;bag.</p>
+      <ul class="ticks">
+        <li><b>One tap for a strike.</b> A few more for a&nbsp;spare.</li>
+        <li><b>On your watch face</b>: frame, score and max&nbsp;score</li>
+        <li><b>Synced to your iPhone</b> frame by&nbsp;frame</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Session stats -->
+  <section class="feature wrap">
+    <div class="art reveal">
+      <div class="device iphone"><div class="bezel"><div class="screen">
+        <video src="img/app/session.mp4" poster="img/app/session.jpg" muted loop playsinline preload="none" aria-label="Session Statistics: leave of the night, series, and All Picked Up"></video>
+      </div></div></div>
+    </div>
+    <div class="copy reveal d1">
+      <p class="kicker">Session stats</p>
       <h2>See what you <em>left out there.</em></h2>
-      <p>Your series with every spare made, and exactly what each miss cost you. A clear number to chase on league&nbsp;night.</p>
+      <p>Your series, your high and low games, and All Picked Up: what you would have scored with every spare made. A clear number to chase on league&nbsp;night.</p>
       <figure class="worked" aria-labelledby="worked-cap">
         <div class="wf-grid" aria-hidden="true">
           <span></span><span class="wf-head">Frame 4</span><span class="wf-head">Frame 5</span>
@@ -72,27 +139,162 @@
     </div>
   </section>
 
+  <!-- Leaves -->
+  <section class="feature flip wrap">
+    <div class="art reveal">
+      <div class="device iphone"><div class="bezel"><div class="screen">
+        <img src="img/app/session-leaves.jpg" alt="Leave list for a session, with how often each leave was converted" loading="lazy" width="600" height="1304">
+      </div></div></div>
+    </div>
+    <div class="copy reveal d1">
+      <p class="kicker">Leave breakdown</p>
+      <h2>Know what to <em>practice.</em></h2>
+      <p>Every leave you face, how often you convert it, and which ball you threw. Stop guessing which spares are costing you&nbsp;pins.</p>
+    </div>
+  </section>
+
+  <!-- League history -->
   <section class="feature wrap">
-    <div class="shot"><img src="img/04-ball-stats.jpg" width="463" height="1000" loading="lazy" alt="Ball statistics in FrameLab"></div>
-    <div class="copy">
+    <div class="art reveal">
+      <div class="device iphone"><div class="bezel"><div class="screen">
+        <video src="img/app/league.mp4" poster="img/app/league.jpg" muted loop playsinline preload="none" aria-label="A league page: games, average, high game and each night's series"></video>
+      </div></div></div>
+    </div>
+    <div class="copy reveal d1">
+      <p class="kicker">League history</p>
+      <h2>Every week. <em>Every series.</em></h2>
+      <p>Each league keeps your games, average and high game, with every night's series right underneath. Share a season card when you're proud of&nbsp;it.</p>
+      <ul class="ticks">
+        <li><b>New in 1.0.2:</b> bowled league night as open bowling? Move it to your league in two&nbsp;taps.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Arsenal -->
+  <section class="feature flip wrap">
+    <div class="art reveal">
+      <div class="device iphone"><div class="bezel"><div class="screen">
+        <video src="img/app/ball.mp4" poster="img/app/ball.jpg" muted loop playsinline preload="none" aria-label="Opening a ball in the Arsenal: average, strike and spare rates, and stats by lane surface"></video>
+      </div></div></div>
+    </div>
+    <div class="copy reveal d1">
       <p class="kicker">Your arsenal</p>
       <h2>Know <em>your balls.</em></h2>
-      <p>Strike rate and spare conversions for every ball in your bag, on wood and synthetic lanes. Lane by lane averages at every center you&nbsp;bowl.</p>
+      <p>Search 2,800+ balls with photos and specs. Strike rate and spare conversions for every ball in your bag, on wood and synthetic&nbsp;lanes.</p>
       <p class="credit">Ball specs and photos provided by <a href="https://www.bowwwl.com/">Bowwwl.com</a> and used with&nbsp;permission.</p>
     </div>
   </section>
 
-  <section class="feature wrap flip">
-    <div class="shot watch"><img src="img/watch-score.jpg" width="416" height="496" loading="lazy" alt="Scoring a frame on Apple Watch"></div>
-    <div class="copy">
-      <p class="kicker">Apple Watch</p>
-      <h2>Score from <em>your wrist.</em></h2>
-      <p>Start a game on your iPhone, then tap the pins on your watch and leave your phone in your bag. Your score shows right on your watch face&nbsp;too.</p>
+  <!-- Share cards -->
+  <section class="wrap">
+    <div class="section-head reveal">
+      <p class="kicker">Share cards</p>
+      <h2>Post the night. <em>Own the group chat.</em></h2>
+      <p>Game, session and league cards, sized for Instagram posts and stories. Now with photos of the balls you&nbsp;threw.</p>
+    </div>
+    <div class="fan" id="fan">
+      <div class="card"><img class="shot-card" src="img/app/card-game.jpg" alt="Game share card: a 268 at Maple Lanes" loading="lazy" width="720" height="900"></div>
+      <div class="card"><img class="shot-card" src="img/app/card-session.jpg" alt="Session share card: a 655 series in Tuesday Night Trios" loading="lazy" width="720" height="900"></div>
+      <div class="card"><img class="shot-card" src="img/app/card-league.jpg" alt="League share card: Tuesday Night Trios, 201.6 average" loading="lazy" width="720" height="900"></div>
+    </div>
+    <div class="fan-labels reveal">
+      <div><b>Game</b>Every mark, every frame</div>
+      <div><b>Session</b>The whole night</div>
+      <div><b>League</b>Your season story</div>
+    </div>
+  </section>
+
+  <!-- What's new: newest first. Add a <li> at the top of the timeline for each update. -->
+  <section class="updates wrap" id="whats-new">
+    <div class="section-head reveal">
+      <p class="kicker">What's new</p>
+      <h2>FrameLab 1.0.2. <em>Out now.</em></h2>
+      <p>Built from bowlers' feedback in FrameLab's first week. Updates are always&nbsp;free.</p>
+    </div>
+
+    <div class="tiles">
+      <div class="tile reveal">
+        <div class="demo shot"><img src="img/app/tile-hand.jpg" alt="The Bowling Hand setting set to Left" loading="lazy" width="640" height="208"></div>
+        <h3>Lefties, welcome.</h3>
+        <p>A new Bowling Hand setting counts boards from your own gutter, so the arrows read the way you see&nbsp;them.</p>
+      </div>
+      <div class="tile reveal d1">
+        <div class="demo shot"><img class="bottom" src="img/app/card-session.jpg" alt="Ball photos at the bottom of a session share card" loading="lazy" width="720" height="900"></div>
+        <h3>Your ball, on the card.</h3>
+        <p>Game and session share cards now show a photo of the ball you&nbsp;threw.</p>
+      </div>
+      <div class="tile reveal d2">
+        <div class="demo shot"><img src="img/app/tile-move.jpg" alt="A saved session's More menu with Move to League" loading="lazy" width="640" height="271"></div>
+        <h3>Move to League.</h3>
+        <p>Bowled league night as open bowling? Move the session to your league, or to another league, from the More&nbsp;menu.</p>
+      </div>
+      <div class="tile reveal">
+        <div class="demo shot"><img src="img/app/tile-resume.jpg" alt="Home's Open Session card with Resume Game 1" loading="lazy" width="640" height="213"></div>
+        <p class="fix">Fixed</p>
+        <h3>Your game stays put.</h3>
+        <p>Going back to an earlier game no longer loses the game in progress. Resume is right where you left&nbsp;it.</p>
+      </div>
+      <div class="tile reveal d1">
+        <div class="demo d-trial" aria-hidden="true">
+          <div class="banner"><img src="img/icon.png" alt=""><div><b>FrameLab</b><small>Your free trial ends tomorrow.</small></div></div>
+          <div class="clock">9:41</div>
+        </div>
+        <h3>A heads-up. No surprises.</h3>
+        <p>A quiet notification the day before your free trial&nbsp;ends.</p>
+      </div>
+      <div class="tile reveal d2">
+        <div class="demo d-rate" aria-hidden="true">
+          <div class="alert"><b>Enjoying FrameLab?</b><small>Tap a star to rate it on the App Store.</small>
+            <div class="stars"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i></div>
+          </div>
+        </div>
+        <h3>Love it? Say so.</h3>
+        <p>A quick rating prompt after a personal best or your 10th game. Just once per&nbsp;version.</p>
+      </div>
+    </div>
+
+    <ol class="timeline">
+      <li class="latest reveal">
+        <div class="build"><h3>1.0.2</h3><time datetime="2026-12-12">December 12, 2026</time><span class="tag">Latest</span></div>
+        <ul>
+          <li><b>Bowling Hand</b> setting for lefties</li>
+          <li><b>Ball photos</b> on game and session share cards</li>
+          <li><b>Move to League</b> and Move to Another League for saved sessions</li>
+          <li>A <b>heads-up</b> the day before your free trial ends, and a one-time <b>rating prompt</b></li>
+          <li>Fixed: going back to an earlier game could lose the game in progress</li>
+          <li>Fixed: 9-pin no-tap max score, and the tab bar while scoring in landscape</li>
+        </ul>
+      </li>
+      <li class="reveal">
+        <div class="build"><h3>1.0.1</h3><time datetime="2026-12">December 2026</time></div>
+        <ul><li>Launch-week bug fixes</li></ul>
+      </li>
+      <li class="reveal">
+        <div class="build"><h3>1.0</h3><time datetime="2026-12-04">December 4, 2026</time></div>
+        <ul><li><b>FrameLab launches</b> on the App Store for iPhone and Apple Watch</li></ul>
+      </li>
+    </ol>
+
+    <div class="soon reveal">
+      <h3>Coming <em>soon.</em></h3>
+      <p>On the roadmap, from bowlers' requests. No dates yet.</p>
+      <ul>
+        <li style="--i:0">A whole new look</li>
+        <li style="--i:1">Practice mode</li>
+        <li style="--i:2">Home Screen widgets</li>
+        <li style="--i:3">Siri</li>
+        <li style="--i:4">Longer trend chart</li>
+        <li style="--i:5">Live Activity</li>
+        <li style="--i:6">Arsenal bags</li>
+        <li style="--i:7">Bowler spec sheet</li>
+        <li style="--i:8">Achievement badges</li>
+      </ul>
     </div>
   </section>
 
   <section class="cta">
-    <div class="wrap cta-inner">
+    <div class="wrap reveal">
+      <img class="icon" src="img/icon.png" width="96" height="96" alt="">
       <h2>Your score tells you what happened. <em>FrameLab tells you why.</em></h2>
       <a class="badge" href="https://apps.apple.com/app/id6827629598"><img src="img/app-store-badge.svg" width="180" height="60" alt="Download on the App Store"></a>
       <p class="price"><b>Free for 7 days,</b> then $9.99 once to keep it. Your games stay on your devices and in your own&nbsp;iCloud.</p>
@@ -117,7 +319,7 @@
       <span>Instagram</span>
     </a>
   </div>
-  <p class="fine">Made by a league bowler. Apple Watch, iPhone and iCloud are trademarks of Apple&nbsp;Inc.</p>
+  <p class="fine">Made by a league bowler. The app screens shown use made-up sample games. Apple Watch, iPhone and iCloud are trademarks of Apple&nbsp;Inc.</p>
 </footer>
 
 <script>
@@ -130,6 +332,45 @@
     document.querySelectorAll('a[href^="https://apps.apple.com/app/id6827629598"]').forEach(function (a) {
       a.href = url;
     });
+  })();
+
+  (function () {
+    var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var hasIO = "IntersectionObserver" in window;
+    function $(sel, root) { return (root || document).querySelector(sel); }
+    function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+
+    // Recordings play only while on screen. With reduced motion they stay on
+    // their poster frame, and the watch keeps its first screen.
+    var vids = $$("video");
+    if (reduce || !hasIO) {
+      $$(".watch.swap").forEach(function (w) { w.classList.remove("swap"); });
+    } else {
+      var vio = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          var v = e.target;
+          if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+          else v.pause();
+        });
+      }, { threshold: 0.35 });
+      vids.forEach(function (v) { vio.observe(v); });
+    }
+
+    // ---- Reveal on scroll ----
+    requestAnimationFrame(function () { document.body.classList.add("loaded"); });
+    var watch = $$(".reveal, #fan");
+    if (hasIO && !reduce) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          e.target.classList.add("in");
+          io.unobserve(e.target);
+        });
+      }, { threshold: 0.18, rootMargin: "0px 0px -40px 0px" });
+      watch.forEach(function (el) { io.observe(el); });
+    } else {
+      watch.forEach(function (el) { el.classList.add("in"); });
+    }
   })();
 </script>
 </body>
