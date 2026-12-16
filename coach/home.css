@@ -274,7 +274,9 @@ main { padding: 24px 0 0; }
 }
 .role svg { width: 34px; height: 34px; stroke: var(--cyan); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .role h3 { font-size: 30px; margin: 14px 0 8px; }
-.role p { margin: 0; color: var(--soft); font-size: 16px; }
+.role p { margin: 0; }
+.role .pitch { color: #fff; font-size: 21px; font-weight: 600; line-height: 1.3; letter-spacing: -.01em; }
+.role .detail { margin-top: 10px; color: var(--soft); font-size: 14px; line-height: 1.5; opacity: .9; }
 .role .who { display: block; margin-top: 14px; font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--cyan); }
 
 /* Impact to score example (bowling math, not app UI) */
