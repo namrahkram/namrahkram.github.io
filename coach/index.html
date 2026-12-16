@@ -358,7 +358,12 @@
     screen.appendChild(ph);
     var img = new Image();
     img.alt = "";
-    img.onload = function () { screen.prepend(img); screen.classList.add("has-shot"); };
+    img.onload = function () {
+      // Fit the frame to the screenshot's shape so nothing gets cropped.
+      screen.style.aspectRatio = img.naturalWidth + " / " + img.naturalHeight;
+      screen.prepend(img);
+      screen.classList.add("has-shot");
+    };
     img.src = screen.dataset.shot;
   });
 
