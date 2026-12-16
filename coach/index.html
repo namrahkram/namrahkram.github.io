@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="home.css?v=2">
+<link rel="stylesheet" href="home.css?v=4">
 </head>
 <body>
 
@@ -174,7 +174,10 @@
   <!-- Season PDF -->
   <section class="feature flip wrap">
     <div class="art reveal">
-      <div class="device paper" style="max-width:360px;margin:0 auto"><div class="screen" data-shot="img/season-pdf.png" data-label="Season summary PDF page (squad or bowler)"></div></div>
+      <button type="button" class="device paper zoomable" data-full="img/season-pdf.png" aria-label="Enlarge the season summary" style="max-width:360px;margin:0 auto">
+        <div class="screen" data-shot="img/season-pdf.png" data-label="Season summary PDF page (squad or bowler)"></div>
+        <span class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg>Tap to enlarge</span>
+      </button>
     </div>
     <div class="copy reveal d1">
       <p class="kicker">Season summaries</p>
@@ -206,19 +209,22 @@
       <div class="role reveal">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
         <h3>Full Access</h3>
-        <p>Can change everything, just like&nbsp;you.</p>
+        <p class="pitch">Run the program&nbsp;together.</p>
+        <p class="detail">Can change everything, just like&nbsp;you.</p>
         <span class="who">Assistant coaches</span>
       </div>
       <div class="role reveal d1">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></svg>
         <h3>Scorekeeper</h3>
-        <p>Can score games and finish events, but can't change the program, squads or&nbsp;bowlers.</p>
+        <p class="pitch">Hand off the scoring, not the&nbsp;keys.</p>
+        <p class="detail">Can score games and finish events, but can't change the program, squads or&nbsp;bowlers.</p>
         <span class="who">Student scorekeepers</span>
       </div>
       <div class="role reveal d2">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
         <h3>View Only</h3>
-        <p>Can follow games as they happen and see stats, but change nothing. iCloud enforces&nbsp;it.</p>
+        <p class="pitch">Every frame, live from the&nbsp;stands.</p>
+        <p class="detail">Can follow games as they happen and see stats, but change nothing. iCloud enforces&nbsp;it.</p>
         <span class="who">Parents &amp; followers</span>
       </div>
     </div>
@@ -355,6 +361,12 @@
   <p class="fine">Made by a league bowler. iPhone, iPad, Mac and iCloud are trademarks of Apple&nbsp;Inc.</p>
 </footer>
 
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Season summary, enlarged" hidden>
+  <button type="button" class="lb-close" aria-label="Close">&times;</button>
+  <div class="lb-scroll"><img alt="Season summary PDF page"></div>
+  <p class="lb-tip">Tap the page to zoom in. Esc or &times; to close.</p>
+</div>
+
 <script>
   // Screens: show img/<name>.png if it's there, otherwise a labeled placeholder.
   document.querySelectorAll(".screen[data-shot]").forEach(function (screen) {
@@ -396,6 +408,47 @@
       });
     });
   });
+
+  // Enlarge: tap the season summary to see it full size. Tap the page to
+  // zoom to 100% and scroll around; tap again to fit.
+  (function () {
+    var box = document.getElementById("lightbox");
+    var img = box.querySelector("img");
+    var opener = null;
+    function close() {
+      box.classList.remove("open", "zoomed");
+      document.body.style.overflow = "";
+      setTimeout(function () { box.hidden = true; }, 250);
+      if (opener) opener.focus();
+    }
+    document.querySelectorAll(".zoomable").forEach(function (el) {
+      el.addEventListener("click", function () {
+        opener = el;
+        img.src = el.dataset.full;
+        box.hidden = false;
+        document.body.style.overflow = "hidden";
+        void box.offsetWidth; // start the fade from the hidden state
+        box.classList.add("open");
+        box.querySelector(".lb-close").focus();
+      });
+    });
+    img.addEventListener("click", function (e) {
+      var zoomed = box.classList.toggle("zoomed");
+      if (zoomed) {
+        // Keep the spot that was tapped under the finger.
+        var r = img.getBoundingClientRect();
+        var fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+        var sc = box.querySelector(".lb-scroll");
+        setTimeout(function () {
+          sc.scrollLeft = fx * img.offsetWidth - sc.clientWidth / 2;
+          sc.scrollTop = fy * img.offsetHeight - sc.clientHeight / 2;
+        }, 0);
+      }
+    });
+    box.querySelector(".lb-close").addEventListener("click", close);
+    box.addEventListener("click", function (e) { if (e.target === box || e.target.classList.contains("lb-scroll")) close(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !box.hidden) close(); });
+  })();
 
   // Motion: start the hero, then reveal things as they scroll into view.
   requestAnimationFrame(function () { document.body.classList.add("loaded"); });
