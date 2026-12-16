@@ -31,8 +31,10 @@ and a dashed placeholder naming the file if it doesn't. Save these into
 | --- | --- | --- |
 | `scoring-ipad.png` | iPad, landscape | Scoring a Squad game: scoresheet and pin deck |
 | `bakers-ipad.png` | iPad, landscape | A Baker game with the Bakers column |
+| `championship-ipad.png` | iPad, landscape | The Championship Baker (Holiday Classic) |
+| `practice-ipad.png` | iPad, landscape | A practice with its drills |
 | `observations-ipad.png` | iPad, landscape | Coach Observations |
-| `stats-mac.png` | Mac window | Stats, Team view |
+| `stats-mac.png` | Mac window | Stats, Team view (a window capture is shown on a desktop inside the laptop) |
 | `home-iphone.png` | iPhone | Home with Up Next |
 | `lineup-iphone.png` | iPhone | Start Game lineup, mid-drag |
 | `results-iphone.png` | iPhone | Match Results peek with opponent bowler scores |

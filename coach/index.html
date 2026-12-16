@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="home.css?v=2">
 </head>
 <body>
 
@@ -64,18 +64,23 @@
   <!-- Scoring -->
   <section class="feature wide wrap">
     <div class="art reveal">
-      <div class="device ipad"><div class="bezel"><div class="screen" data-shot="img/bakers-ipad.png" data-label="iPad landscape · a Baker game with the Bakers column"></div></div></div>
+      <div class="device ipad"><div class="bezel switcher" id="formats">
+        <div class="screen is-on" data-type="squad" data-shot="img/scoring-ipad.png" data-label="iPad landscape · scoring a Squad game"></div>
+        <div class="screen" data-type="baker" data-shot="img/bakers-ipad.png" data-label="iPad landscape · a Baker game with the Bakers column"></div>
+        <div class="screen" data-type="championship" data-shot="img/championship-ipad.png" data-label="iPad landscape · the Championship Baker at the Holiday Classic"></div>
+        <div class="screen" data-type="practice" data-shot="img/practice-ipad.png" data-label="iPad landscape · a practice with its drills"></div>
+      </div></div>
     </div>
     <div class="copy reveal d1">
       <p class="kicker match">Match &amp; tournament scoring</p>
       <h2>Every format. <em>One scoresheet.</em></h2>
       <p>Score the whole lineup frame by frame on the pin deck, or just enter totals. Sub a bowler mid-game, split the lineup across two lane pairs, and keep the opponent's score at the&nbsp;top.</p>
-      <ul class="chips">
-        <li><span class="dot" style="background:var(--match)"></span>Squad games</li>
-        <li><span class="dot" style="background:var(--baker)"></span>Bakers</li>
-        <li><span class="dot" style="background:var(--tournament)"></span>Championship</li>
-        <li><span class="dot" style="background:var(--practice)"></span>Practices</li>
-      </ul>
+      <div class="chips" role="group" aria-label="Show a game type in the screenshot">
+        <button type="button" data-show="squad" aria-pressed="true" style="--c:var(--match)"><span class="dot"></span>Squad games</button>
+        <button type="button" data-show="baker" aria-pressed="false" style="--c:var(--baker)"><span class="dot"></span>Bakers</button>
+        <button type="button" data-show="championship" aria-pressed="false" style="--c:var(--tournament)"><span class="dot"></span>Championship</button>
+        <button type="button" data-show="practice" aria-pressed="false" style="--c:var(--practice)"><span class="dot"></span>Practices</button>
+      </div>
     </div>
   </section>
 
@@ -359,12 +364,34 @@
     var img = new Image();
     img.alt = "";
     img.onload = function () {
-      // Fit the frame to the screenshot's shape so nothing gets cropped.
-      screen.style.aspectRatio = img.naturalWidth + " / " + img.naturalHeight;
-      screen.prepend(img);
+      if (screen.closest(".mac")) {
+        // A Mac window capture sits on a desktop inside the laptop screen,
+        // clipped to the window's own rounded corners.
+        var win = document.createElement("div");
+        win.className = "win";
+        win.appendChild(img);
+        screen.prepend(win);
+      } else {
+        // Fit the frame to the screenshot's shape so nothing gets cropped.
+        screen.style.aspectRatio = img.naturalWidth + " / " + img.naturalHeight;
+        screen.prepend(img);
+      }
       screen.classList.add("has-shot");
     };
     img.src = screen.dataset.shot;
+  });
+
+  // Game type buttons: show that format's screenshot in the iPad.
+  document.querySelectorAll("[data-show]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      var type = button.dataset.show;
+      document.querySelectorAll("#formats .screen").forEach(function (s) {
+        s.classList.toggle("is-on", s.dataset.type === type);
+      });
+      document.querySelectorAll("[data-show]").forEach(function (b) {
+        b.setAttribute("aria-pressed", b === button ? "true" : "false");
+      });
+    });
   });
 
   // Motion: start the hero, then reveal things as they scroll into view.

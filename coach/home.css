@@ -129,7 +129,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 800; text-transform: uppe
 .iphone .screen .ph { inset: 9% 8px 8px; }
 
 .ipad .bezel { border-radius: 4.2% / 5.6%; padding: 2.4%; }
-.ipad .screen { aspect-ratio: 2752 / 2064; border-radius: 2.2% / 3%; }
+.ipad .screen { aspect-ratio: 2420 / 1668; border-radius: 2.2% / 3%; }
 .ipad.portrait .screen { aspect-ratio: 2064 / 2752; }
 
 .mac .bezel { border-radius: 3.2% / 4.8%; padding: 2.4% 2.4% 3.6%; }
@@ -163,16 +163,41 @@ main { padding: 24px 0 0; }
 .feature h2 { font-size: clamp(40px, 5vw, 62px); }
 .feature h2 em { display: block; }
 .copy > p:not(.kicker) { font-size: 18px; color: var(--soft); max-width: 30em; margin: 18px 0 0; }
-.art .iphone { max-width: 300px; margin: 0 auto; }
+.art .iphone { width: 100%; max-width: 300px; margin: 0 auto; }
 .art .ipad, .art .mac { width: 100%; }
 .art .mac { padding: 0 6%; }
 
-.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; padding: 0; list-style: none; }
-.chips li {
-  font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 999px;
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; padding: 0; }
+.chips button {
+  font: 600 14px var(--body); color: #fff; cursor: pointer;
+  padding: 8px 14px; border-radius: 999px;
   border: 1px solid rgba(255,255,255,.18); background: rgba(15,44,54,.7);
+  transition: background .25s var(--ease), border-color .25s var(--ease), transform .15s var(--ease);
 }
-.chips .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 7px; vertical-align: 1px; }
+.chips button:hover { border-color: var(--c); }
+.chips button:active { transform: scale(.96); }
+.chips button[aria-pressed="true"] { background: color-mix(in srgb, var(--c) 28%, #0f2c36); border-color: var(--c); }
+.chips button:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+.chips .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 7px; vertical-align: 1px; background: var(--c); }
+
+/* Stacked screens that crossfade when a game type button is pressed */
+.switcher { display: grid; }
+.switcher > .screen { grid-area: 1 / 1; opacity: 0; transform: scale(.985); transition: opacity .5s var(--ease), transform .5s var(--ease); }
+.switcher > .screen.is-on { opacity: 1; transform: none; }
+
+/* Mac window captures: a window on a desktop inside the laptop screen */
+.mac .screen.has-shot {
+  background: radial-gradient(120% 90% at 30% 10%, #2a7f8f, #0f2c36 60%, #0a1f27);
+}
+.mac .win {
+  position: absolute; inset: 7% 6% 5%;
+  display: grid; place-items: center;
+  filter: drop-shadow(0 10px 22px rgba(0,0,0,.5));
+}
+.mac .win img {
+  max-width: 100%; max-height: 100%; width: auto; height: auto;
+  clip-path: inset(.35% round 1.5% / 2.2%);
+}
 
 .ticks { margin: 20px 0 0; padding: 0; list-style: none; color: var(--soft); font-size: 16px; }
 .ticks li { position: relative; padding-left: 26px; margin: 8px 0; }
