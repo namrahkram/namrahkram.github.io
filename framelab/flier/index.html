@@ -269,8 +269,32 @@ button:disabled { opacity: .45; cursor: default; }
 
   [center, city, paper].forEach(function (el) { el.addEventListener("input", update); });
   window.addEventListener("resize", fit);
-  $("maker").addEventListener("submit", function (e) { e.preventDefault(); if (center.value.trim()) window.print(); });
+  // Let the developer know a flier was made: one email per center per visit,
+  // through its own Formspree form.
+  var told = {};
+  function notify(action) {
+    var ct = campaign();
+    if (told[ct] || !window.fetch) return;
+    told[ct] = true;
+    var f = new FormData();
+    f.append("_subject", "FrameLab flier made: " + center.value.trim());
+    f.append("center", center.value.trim());
+    f.append("city", city.value.trim());
+    f.append("campaign", ct);
+    f.append("paper", paper.value);
+    f.append("action", action);
+    f.append("language", navigator.language || "");
+    fetch("https://formspree.io/f/mnpvbjar", { method: "POST", body: f, headers: { Accept: "application/json" }, keepalive: true }).catch(function () {});
+  }
+
+  $("maker").addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!center.value.trim()) return;
+    notify("print");
+    window.print();
+  });
   $("saveQr").addEventListener("click", function () {
+    notify("QR code download");
     var blob = new Blob([FrameQR.svg(BASE + campaign(), "#000")], { type: "image/svg+xml" });
     var a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
