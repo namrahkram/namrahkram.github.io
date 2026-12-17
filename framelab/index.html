@@ -5,7 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FrameLab: Bowling Insights</title>
 <meta name="description" content="Bowling scores and stats for iPhone and Apple Watch. Score every frame, track every ball in your bag, and see which leaves cost you pins.">
-<meta name="apple-itunes-app" content="app-id=6827629598">
+<script>
+  // Safari's App Store banner, tagged with the same campaign as the App Store
+  // buttons (?ct= from a flier link, otherwise "website"). Written during page
+  // load so Safari sees the tag before it shows the banner.
+  (function () {
+    var ct = new URLSearchParams(location.search).get("ct") || "";
+    if (!/^[a-z0-9-]{1,40}$/.test(ct)) ct = "website";
+    document.write('<meta name="apple-itunes-app" content="app-id=6827629598, affiliate-data=ct=' + ct + '&pt=129690540">');
+  })();
+</script>
+<noscript><meta name="apple-itunes-app" content="app-id=6827629598"></noscript>
 <meta name="theme-color" content="#0f2c36">
 <meta property="og:type" content="website">
 <meta property="og:title" content="FrameLab: Bowling Insights">
