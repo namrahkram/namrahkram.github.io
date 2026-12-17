@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make a FrameLab Flier</title>
+<meta name="description" content="Print a FrameLab flier for your bowling center, with its own QR code.">
+<meta name="theme-color" content="#0f2c36">
+<link rel="icon" href="../img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root {
+  --panel: #0f2c36; --deep: #0a1f27; --cyan: #1fbfd3; --soft: #b9d6dd; --line: rgba(31,191,211,.25);
+  --grid-web: rgba(64,160,178,.16);
+  --ink: #0d252d; --grid: rgba(64,160,178,.22); --cyan-ink: #0a7f8f; --muted: #4b6570; --rule: #cfdfe3;
+  --display: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --body: "Inter", -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { background: var(--deep); }
+body {
+  margin: 0; color: #fff; font: 16px/1.5 var(--body);
+  background: var(--panel);
+  background-image: linear-gradient(var(--grid-web) 1px, transparent 1px), linear-gradient(90deg, var(--grid-web) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+a { color: var(--cyan); }
+
+/* ---------- The maker (screen only) ---------- */
+.tool { max-width: 1120px; margin: 0 auto; padding: 32px 24px 64px; display: grid; grid-template-columns: 380px 1fr; gap: 40px; align-items: start; }
+.back { display: inline-flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font: 800 22px/1 var(--display); }
+.back img { width: 28px; height: 28px; border-radius: 7px; }
+.side { position: sticky; top: 24px; }
+.side h1 { font: 800 clamp(40px, 5vw, 56px)/.95 var(--display); text-transform: uppercase; margin: 24px 0 0; }
+.side h1 em { font-style: normal; color: var(--cyan); display: block; }
+.side p { color: var(--soft); margin: 14px 0 0; }
+form { margin-top: 24px; display: grid; gap: 16px; }
+label { display: grid; gap: 6px; font-weight: 600; font-size: 15px; }
+label small { color: var(--soft); font-weight: 400; font-size: 13px; }
+input[type=text], select {
+  font: inherit; color: #fff; background: rgba(10,31,39,.9); border: 1px solid var(--line); border-radius: 12px; padding: 11px 14px;
+}
+input[type=text]:focus, select:focus { outline: 2px solid var(--cyan); outline-offset: 1px; }
+.btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+button { font: 700 16px/1 var(--body); border: 0; border-radius: 999px; padding: 13px 20px; cursor: pointer; }
+.primary { background: var(--cyan); color: var(--deep); }
+.primary:hover { background: #5fd8e6; }
+.ghost { background: transparent; color: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+.ghost:hover { box-shadow: inset 0 0 0 1px var(--cyan); }
+button:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+button:disabled { opacity: .45; cursor: default; }
+.link { margin-top: 20px; font-size: 13px; color: var(--soft); word-break: break-all; }
+.link code { color: #fff; }
+.note { margin-top: 20px; padding: 14px 16px; border-radius: 14px; border: 1px dashed rgba(31,191,211,.45); background: rgba(10,31,39,.6); font-size: 14px; color: var(--soft); }
+.note b { color: #fff; }
+.preview { position: relative; overflow: hidden; }
+.preview .scaler { transform-origin: top left; }
+.preview .page { box-shadow: 0 30px 70px rgba(0,0,0,.55); }
+.hint { text-align: center; color: var(--soft); font-size: 13px; margin-top: 12px; }
+
+@media (max-width: 860px) {
+  .tool { grid-template-columns: 1fr; }
+  .side { position: static; }
+}
+
+/* ---------- The flier (prints at full size) ---------- */
+.page {
+  --w: 8.5in; --h: 11in;
+  width: var(--w); height: var(--h); background: #fff; color: var(--ink);
+  padding: 0.4in 0.42in; display: flex; flex-direction: column; gap: 0.18in; overflow: hidden;
+  font-family: var(--body); -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.page.a4 { --w: 210mm; --h: 297mm; }
+.page > * { flex-shrink: 0; }
+.f-hero {
+  position: relative; overflow: hidden; border-radius: 0.22in; background-color: var(--panel);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 0.28in 0.28in; color: #fff; padding: 0.32in 0.38in 0.34in;
+  display: grid; grid-template-columns: 1fr auto; gap: 0.2in; align-items: center;
+}
+.f-brand { display: flex; align-items: center; gap: 0.16in; }
+.f-brand img { width: 0.78in; height: 0.78in; border-radius: 0.18in; box-shadow: 0 0 0 2px rgba(255,255,255,.15); }
+.f-brand .name { font: 800 40pt/.9 var(--display); letter-spacing: .01em; }
+.f-brand .sub { font-size: 10pt; color: var(--soft); margin-top: 3pt; }
+.f-hero h2 { font: 800 40pt/.95 var(--display); text-transform: uppercase; margin: 0.2in 0 0; text-wrap: balance; }
+.f-hero h2 em { font-style: normal; color: var(--cyan); }
+.f-deck { width: 1.6in; margin-right: 0.05in; }
+.f-deck svg { width: 100%; height: auto; display: block; }
+.f-deck .cap { font-size: 8pt; color: var(--soft); text-align: center; margin-top: 5pt; line-height: 1.3; }
+.f-shots { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: minmax(0, 1fr); gap: 0.16in; min-height: 0; flex: 1 1 0; }
+.f-shots img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 0.14in; display: block; }
+.f-info { display: grid; grid-template-columns: 1.35fr 1fr; gap: 0.24in; align-items: start; }
+.f-features { list-style: none; margin: 0; padding: 0; display: grid; gap: 7pt; }
+.f-features li { display: grid; grid-template-columns: 0.22in 1fr; gap: 4pt; font-size: 10.5pt; line-height: 1.3; }
+.f-features li::before { content: ""; width: 0.13in; height: 0.13in; border-radius: 50%; background: var(--cyan); margin-top: 2.5pt; }
+.f-offer { border: 2px solid var(--ink); border-radius: 0.16in; padding: 0.16in 0.18in; display: grid; gap: 6pt; }
+.f-offer .when { font: 800 25pt/.95 var(--display); text-transform: uppercase; }
+.f-offer .when span { color: var(--cyan-ink); }
+.f-offer .scan { display: grid; grid-template-columns: 1.2in 1fr; gap: 0.14in; align-items: center; }
+.f-offer .qr svg { width: 1.2in; height: 1.2in; display: block; }
+.f-offer .search { font-size: 10pt; line-height: 1.35; }
+.f-offer .price { font-size: 9.5pt; color: var(--muted); line-height: 1.35; border-top: 1px solid var(--rule); padding-top: 6pt; }
+.f-offer .price b { color: var(--ink); }
+.f-offer .local { font-size: 8.5pt; color: var(--muted); }
+.f-offer .local:empty { display: none; }
+
+@media print {
+  html, body { background: #fff; }
+  body { background-image: none; }
+  .side, .hint { display: none; }
+  .tool { display: block; padding: 0; max-width: none; }
+  .preview .scaler { transform: none !important; }
+  .preview { height: auto !important; overflow: visible; }
+  .preview .page { box-shadow: none; }
+}
+</style>
+<style id="pageSize">@page { size: letter; margin: 0; }</style>
+</head>
+<body>
+
+<main class="tool">
+  <div class="side">
+    <a class="back" href="../"><img src="../img/icon.png" alt="">FrameLab</a>
+    <h1>Make a flier <em>for your center.</em></h1>
+    <p>Bowl somewhere FrameLab hasn't reached yet? Print a flier for your center's bulletin board. Its QR code is made just for that center, so you can see how many bowlers it brings in.</p>
+    <form id="maker" autocomplete="off">
+      <label>Bowling center
+        <input type="text" id="center" maxlength="60" placeholder="Maple Lanes" required>
+      </label>
+      <label>City <small>Optional. Helps tell centers with the same name apart.</small>
+        <input type="text" id="city" maxlength="40" placeholder="Springfield">
+      </label>
+      <label>Paper
+        <select id="paper">
+          <option value="letter">US Letter (8.5 × 11 in)</option>
+          <option value="a4">A4 (210 × 297 mm)</option>
+        </select>
+      </label>
+      <div class="btns">
+        <button type="submit" class="primary" id="print">Print or save as PDF</button>
+        <button type="button" class="ghost" id="saveQr">Download QR code</button>
+      </div>
+    </form>
+    <p class="link">QR code opens <code id="link"></code></p>
+    <div class="note"><b>Ask first.</b> Please check with the center's front desk before you post a flier. Most centers are happy to, but it's their wall.</div>
+  </div>
+
+  <div>
+  <div class="preview" id="preview">
+    <div class="scaler" id="scaler">
+      <div class="page" id="page">
+        <section class="f-hero">
+          <div>
+            <div class="f-brand">
+              <img src="../img/icon.png" alt="FrameLab app icon">
+              <div>
+                <div class="name">FrameLab</div>
+                <div class="sub">Bowling scores &amp; stats for iPhone, Apple Watch and Android</div>
+              </div>
+            </div>
+            <h2>Know why you scored<br><em>what you scored.</em></h2>
+          </div>
+          <div class="f-deck" aria-hidden="true">
+            <svg viewBox="0 0 200 178">
+              <g font-family="Inter, Arial, sans-serif" font-weight="700" font-size="17" text-anchor="middle">
+                <g fill="#2fc25b">
+                  <circle cx="25" cy="25" r="20"/><circle cx="75" cy="25" r="20"/><circle cx="125" cy="25" r="20"/>
+                  <circle cx="50" cy="68" r="20"/><circle cx="100" cy="68" r="20"/><circle cx="150" cy="68" r="20"/>
+                  <circle cx="75" cy="111" r="20"/><circle cx="125" cy="111" r="20"/>
+                  <circle cx="100" cy="154" r="20"/>
+                </g>
+                <circle cx="175" cy="25" r="19" fill="none" stroke="#ffffff" stroke-width="2.5"/>
+                <g fill="#ffffff">
+                  <text x="25" y="31">7</text><text x="75" y="31">8</text><text x="125" y="31">9</text><text x="175" y="31">10</text>
+                  <text x="50" y="74">4</text><text x="100" y="74">5</text><text x="150" y="74">6</text>
+                  <text x="75" y="117">2</text><text x="125" y="117">3</text>
+                  <text x="100" y="160">1</text>
+                </g>
+              </g>
+            </svg>
+            <div class="cap">Tap the pins you knock&nbsp;down.<br>FrameLab does the&nbsp;math.</div>
+          </div>
+        </section>
+
+        <section class="f-shots">
+          <img src="../img/app/scoring.jpg" alt="Scoring a frame on the pin deck">
+          <img src="../img/app/session-leaves.jpg" alt="Leaves from a session">
+          <img src="../img/app/arsenal.jpg" alt="The Arsenal tab">
+        </section>
+
+        <section class="f-info">
+          <ul class="f-features">
+            <li><span><b>Score every frame</b> on a real pin deck, for league nights, open bowling, and tournaments.</span></li>
+            <li><span><b>Score in a few taps</b> on your phone, or right from your wrist on your watch, before you walk back to the table.</span></li>
+            <li><span><b>Track every ball in your arsenal:</b> strike rate, spare conversions, and how each one plays on wood and synthetic.</span></li>
+            <li><span><b>Lane by lane averages</b> at every center you bowl, plus personal bests and league season stats.</span></li>
+            <li><span><b>See which leaves cost you pins,</b> and what your series would have been with every spare made.</span></li>
+          </ul>
+          <div class="f-offer">
+            <div class="when">Scan to get <span>FrameLab</span></div>
+            <div class="scan">
+              <div class="qr" id="qr" role="img" aria-label="QR code to get FrameLab"></div>
+              <div class="search">Point your phone’s camera at the code. Works on <b>iPhone</b> and <b>Android</b>.</div>
+            </div>
+            <div class="price"><b>Free to try.</b> No ads, no sign-up. Your games stay on your phone.</div>
+            <div class="local" id="local"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+  <p class="hint">Preview. It prints full size on one page, edge to edge.</p>
+  </div>
+</main>
+
+<script src="qr.js"></script>
+<script>
+(function () {
+  var BASE = "https://namrahkram.github.io/framelab/?ct=";
+  var $ = function (id) { return document.getElementById(id); };
+  var center = $("center"), city = $("city"), paper = $("paper"), page = $("page");
+
+  // Paper: Letter in the US, Canada, Mexico and the Philippines; A4 elsewhere.
+  var region = (navigator.language || "en-US").split("-")[1] || "US";
+  paper.value = /^(US|CA|MX|PH)$/i.test(region) ? "letter" : "a4";
+  // A link can fill the form in: flier/?center=Maple%20Lanes&city=Springfield&paper=a4
+  var q = new URLSearchParams(location.search);
+  center.value = (q.get("center") || "").slice(0, 60);
+  city.value = (q.get("city") || "").slice(0, 40);
+  if (/^(letter|a4)$/.test(q.get("paper") || "")) paper.value = q.get("paper");
+
+  // Campaign name: "f-" plus the center (and city) in plain letters and dashes,
+  // 40 characters at most, as App Store Connect allows. Names in other alphabets
+  // get a short code made from the name instead.
+  function slug(s) {
+    return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+      .replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  }
+  function hash(s) {
+    var h = 5381;
+    for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0;
+    return h.toString(36);
+  }
+  function campaign() {
+    var name = center.value.trim(), town = city.value.trim();
+    if (!name) return "flier";
+    var s = slug(name + " " + town);
+    if (s.replace(/-/g, "").length < 3) s = "c-" + hash(name + "|" + town);
+    return ("f-" + s).slice(0, 40).replace(/-+$/, "");
+  }
+
+  function update() {
+    var ct = campaign(), url = BASE + ct, name = center.value.trim();
+    $("qr").innerHTML = FrameQR.svg(url, "#0d252d");
+    $("link").textContent = url;
+    $("local").textContent = name ? "Shared by a bowler at " + name + "." : "";
+    page.classList.toggle("a4", paper.value === "a4");
+    $("pageSize").textContent = "@page { size: " + (paper.value === "a4" ? "A4" : "letter") + "; margin: 0; }";
+    $("print").disabled = $("saveQr").disabled = !name;
+    fit();
+  }
+  function fit() {
+    var w = $("preview").clientWidth, s = Math.min(1, w / page.offsetWidth);
+    $("scaler").style.transform = "scale(" + s + ")";
+    $("preview").style.height = page.offsetHeight * s + "px";
+  }
+
+  [center, city, paper].forEach(function (el) { el.addEventListener("input", update); });
+  window.addEventListener("resize", fit);
+  $("maker").addEventListener("submit", function (e) { e.preventDefault(); if (center.value.trim()) window.print(); });
+  $("saveQr").addEventListener("click", function () {
+    var blob = new Blob([FrameQR.svg(BASE + campaign(), "#000")], { type: "image/svg+xml" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "FrameLab-QR-" + campaign() + ".svg";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  });
+  update();
+  if (document.fonts) document.fonts.ready.then(fit);
+})();
+</script>
+</body>
+</html>
