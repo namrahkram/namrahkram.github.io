@@ -29,7 +29,7 @@ body {
 a { color: var(--cyan); }
 
 /* ---------- The maker (screen only) ---------- */
-.tool { max-width: 1120px; margin: 0 auto; padding: 32px 24px 64px; display: grid; grid-template-columns: 380px 1fr; gap: 40px; align-items: start; }
+.tool { max-width: 1120px; margin: 0 auto; padding: 32px 24px 64px; display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 40px; align-items: start; }
 .back { display: inline-flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font: 800 22px/1 var(--display); }
 .back img { width: 28px; height: 28px; border-radius: 7px; }
 .side { position: sticky; top: 24px; }
@@ -61,7 +61,7 @@ button:disabled { opacity: .45; cursor: default; }
 .hint { text-align: center; color: var(--soft); font-size: 13px; margin-top: 12px; }
 
 @media (max-width: 860px) {
-  .tool { grid-template-columns: 1fr; }
+  .tool { grid-template-columns: minmax(0, 1fr); }
   .side { position: static; }
 }
 
