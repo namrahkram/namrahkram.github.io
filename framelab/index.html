@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="home.css?v=4">
+<link rel="stylesheet" href="home.css?v=6">
 </head>
 <body>
 
@@ -53,7 +53,10 @@
     <h1 class="reveal d1">Know why you scored <em>what you scored.</em></h1>
     <p class="lede reveal d2">Bowling scores and stats for iPhone and Apple&nbsp;Watch. Score every frame, track every ball in your bag, and see which leaves are costing you&nbsp;pins.</p>
     <div class="reveal d3">
-      <a class="badge" href="https://apps.apple.com/app/id6827629598"><img src="img/app-store-badge.svg" width="180" height="60" alt="Download on the App Store"></a>
+      <div class="stores">
+        <a class="badge" href="https://apps.apple.com/app/id6827629598"><img src="img/app-store-badge.svg" width="180" height="60" alt="Download on the App Store"></a>
+        <button type="button" class="android-badge" data-signup aria-haspopup="dialog"><svg viewBox="0 0 24 14" aria-hidden="true"><path fill="#3DDC84" d="M17.6 4.8 19.5 1.5a.4.4 0 0 0-.7-.4l-1.9 3.3A11.6 11.6 0 0 0 12 3.4c-1.8 0-3.4.4-4.9 1L5.2 1.1a.4.4 0 1 0-.7.4l1.9 3.3C3.2 6.5 1 9.8.7 13.6h22.6c-.3-3.8-2.5-7.1-5.7-8.8ZM6.9 10.8a.95.95 0 1 1 0-1.9.95.95 0 0 1 0 1.9Zm10.2 0a.95.95 0 1 1 0-1.9.95.95 0 0 1 0 1.9Z"/></svg><span><small>Sign up to test on</small>Android</span></button>
+      </div>
       <p class="price"><b>Free for 7 days,</b> then $9.99 once. No subscription, no ads, no sign-up.</p>
     </div>
   </div>
@@ -296,7 +299,10 @@
     <div class="wrap reveal">
       <img class="icon" src="img/icon.png" width="96" height="96" alt="">
       <h2>Your score tells you what happened. <em>FrameLab tells you why.</em></h2>
-      <a class="badge" href="https://apps.apple.com/app/id6827629598"><img src="img/app-store-badge.svg" width="180" height="60" alt="Download on the App Store"></a>
+      <div class="stores">
+        <a class="badge" href="https://apps.apple.com/app/id6827629598"><img src="img/app-store-badge.svg" width="180" height="60" alt="Download on the App Store"></a>
+        <button type="button" class="android-badge" data-signup aria-haspopup="dialog"><svg viewBox="0 0 24 14" aria-hidden="true"><path fill="#3DDC84" d="M17.6 4.8 19.5 1.5a.4.4 0 0 0-.7-.4l-1.9 3.3A11.6 11.6 0 0 0 12 3.4c-1.8 0-3.4.4-4.9 1L5.2 1.1a.4.4 0 1 0-.7.4l1.9 3.3C3.2 6.5 1 9.8.7 13.6h22.6c-.3-3.8-2.5-7.1-5.7-8.8ZM6.9 10.8a.95.95 0 1 1 0-1.9.95.95 0 0 1 0 1.9Zm10.2 0a.95.95 0 1 1 0-1.9.95.95 0 0 1 0 1.9Z"/></svg><span><small>Sign up to test on</small>Android</span></button>
+      </div>
       <p class="price"><b>Free for 7 days,</b> then $9.99 once to keep it. Your games stay on your devices and in your own&nbsp;iCloud.</p>
     </div>
   </section>
@@ -319,10 +325,75 @@
       <span>Instagram</span>
     </a>
   </div>
-  <p class="fine">Made by a league bowler. The app screens shown use made-up sample games. Apple Watch, iPhone and iCloud are trademarks of Apple&nbsp;Inc.</p>
+  <p class="fine">Made by a league bowler. The app screens shown use made-up sample games. Apple Watch, iPhone and iCloud are trademarks of Apple&nbsp;Inc. Android is a trademark of Google&nbsp;LLC; the Android robot is reproduced or modified from work created and shared by Google and used according to the Creative Commons 3.0 Attribution&nbsp;License.</p>
 </footer>
 
+<dialog class="signup" id="signup" aria-labelledby="signupTitle">
+  <button type="button" class="close" id="signupClose" aria-label="Close">&times;</button>
+  <p class="kicker">Android beta</p>
+  <h2 id="signupTitle">Test FrameLab <em>on Android</em></h2>
+  <p class="intro">Sign up and you'll get an email from framelab.bowling@gmail.com with a link to install FrameLab from Google Play. It's free while it's in testing.</p>
+  <form id="signupForm">
+    <label>Your name
+      <input type="text" name="name" autocomplete="name" required>
+    </label>
+    <label>Your Google Play email
+      <small>The Gmail account signed in to the Play Store on your phone. Google only lets that exact account into the test.</small>
+      <input type="email" name="email" autocomplete="email" required>
+    </label>
+    <input type="hidden" name="center">
+    <input type="hidden" name="_subject">
+    <input type="text" name="_gotcha" class="gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button type="submit" class="send">Sign me up</button>
+    <p class="fineprint">Your email is used only to add you to the test and send you the link. See the <a href="privacy/#android-testers">privacy policy</a>.</p>
+  </form>
+  <p id="signupStatus" role="status"></p>
+</dialog>
+
 <script>
+  // Android tester sign-up: the tile at the top opens the form; Formspree
+  // emails each sign-up to framelab.bowling@gmail.com. The center comes from
+  // ?ct= (flier QR codes), so each email says which flier it came from.
+  (function () {
+    var FORMSPREE = "https://formspree.io/f/mdezlkpn";
+    var centers = { "amron-lanes": "Amron Lanes", "boardman-lanes": "Boardman Lanes", "holiday-bowl": "Holiday Bowl" };
+    var ct = new URLSearchParams(location.search).get("ct") || "";
+    var source = centers[ct] || (/^[a-z0-9-]{1,40}$/.test(ct) ? ct : "website");
+    var dlg = document.getElementById("signup");
+    var form = document.getElementById("signupForm");
+    var status = document.getElementById("signupStatus");
+    form.elements.center.value = source;
+    form.elements._subject.value = "FrameLab Android tester (" + source + ")";
+    function open() {
+      if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+      setTimeout(function () { form.elements.name.focus(); }, 50);
+    }
+    document.querySelectorAll("[data-signup]").forEach(function (b) { b.addEventListener("click", open); });
+    document.getElementById("signupClose").addEventListener("click", function () { dlg.close(); });
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var btn = form.querySelector(".send");
+      btn.disabled = true;
+      status.className = "";
+      status.textContent = "Sending…";
+      fetch(FORMSPREE, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } })
+        .then(function (r) {
+          if (!r.ok) throw new Error();
+          form.hidden = true;
+          status.className = "done";
+          status.innerHTML = "<b>Thanks, you're on the list!</b> Within a day you'll get an email from framelab.bowling@gmail.com with your link to join the test.";
+        })
+        .catch(function () {
+          btn.disabled = false;
+          status.className = "error";
+          status.innerHTML = "That didn't send. Please try again, or email your name and Google Play email to <a href=\"mailto:framelab.bowling@gmail.com\">framelab.bowling@gmail.com</a>.";
+        });
+    });
+    // On Android phones the Android button goes first.
+    if (/Android/i.test(navigator.userAgent)) document.documentElement.classList.add("is-android");
+  })();
+
   // App Store download tracking: ?ct=facebook-ad on this page's address tags
   // the App Store buttons with that campaign; no tag counts as "website".
   (function () {

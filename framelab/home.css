@@ -335,3 +335,46 @@ main { padding: 24px 0 0; }
   .timeline > li { padding-left: 40px; }
   .soon { padding: 24px 16px; }
 }
+
+/* Android beta button, sized to sit beside Apple's 180x60 badge */
+.stores { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; align-items: center; }
+.android-badge {
+  display: inline-flex; align-items: center; gap: 10px; height: 60px; min-width: 180px; padding: 0 18px 0 14px;
+  border-radius: 10px; border: 1px solid #a6a6a6; background: #000; color: #fff; cursor: pointer;
+  font: inherit; text-align: left; transition: border-color .2s, transform .2s var(--ease);
+}
+.android-badge svg { width: 38px; height: auto; flex: none; }
+.android-badge span { display: grid; font-size: 23px; font-weight: 600; line-height: 1.05; letter-spacing: -.01em; }
+.android-badge small { font-size: 11px; font-weight: 500; letter-spacing: .01em; }
+.android-badge:hover { border-color: #3ddc84; transform: translateY(-1px); }
+.android-badge:active { transform: scale(.98); }
+.android-badge:focus-visible { outline: 3px solid #3ddc84; outline-offset: 4px; }
+.is-android .stores .android-badge { order: -1; border-color: #3ddc84; box-shadow: 0 0 24px rgba(61,220,132,.3); }
+
+.signup {
+  width: min(460px, calc(100% - 32px)); padding: 28px 24px 24px; border-radius: 22px;
+  border: 1px solid var(--line); background: var(--panel); color: #fff; text-align: left;
+  box-shadow: 0 30px 80px rgba(0,0,0,.55);
+}
+.signup::backdrop { background: rgba(5,15,19,.7); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.signup[open] { animation: signupIn .35s var(--spring); }
+@keyframes signupIn { from { opacity: 0; transform: translateY(16px) scale(.97); } }
+.signup h2 { font-size: 36px; }
+.signup .intro { color: var(--soft); font-size: 15px; margin: 12px 0 18px; }
+.signup .close { position: absolute; top: 12px; right: 14px; width: 34px; height: 34px; border-radius: 50%; border: 0; background: rgba(255,255,255,.08); color: #fff; font-size: 22px; line-height: 1; cursor: pointer; }
+.signup form { display: grid; gap: 14px; }
+.signup label { display: grid; gap: 5px; font-weight: 600; font-size: 15px; }
+.signup small { font-weight: 400; color: var(--soft); font-size: 13px; line-height: 1.4; }
+.signup input[type=text], .signup input[type=email] {
+  font: inherit; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line);
+  background: rgba(10,31,39,.8); color: #fff;
+}
+.signup input:focus { outline: 2px solid var(--cyan); outline-offset: 1px; }
+.signup .send { font: inherit; font-weight: 700; padding: 14px; border-radius: 14px; border: 0; background: var(--green); color: #0a1f27; cursor: pointer; }
+.signup .send:disabled { opacity: .6; cursor: default; }
+.signup .gotcha { position: absolute; left: -9999px; }
+.signup .fineprint { color: var(--soft); font-size: 12.5px; margin: 0; }
+.signup #signupStatus { margin: 12px 0 0; }
+.signup #signupStatus.done { padding: 12px 14px; border-radius: 12px; background: rgba(48,209,88,.16); }
+.signup #signupStatus.error { color: var(--red); }
+@media (prefers-reduced-motion: reduce) { .signup[open] { animation: none; } }
