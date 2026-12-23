@@ -1,0 +1,16 @@
+# Secrets: never commit env files, private keys or signing files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p8
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.mobileprovision
+*.provisionprofile
+keystore.properties
+id_rsa
+id_ed25519
